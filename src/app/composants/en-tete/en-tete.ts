@@ -5,7 +5,7 @@ import { Reservations } from '../../services/reservations';
 
 @Component({
   selector: 'app-en-tete',
-    standalone: true,
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './en-tete.html',
   styleUrl: './en-tete.css',
 })
