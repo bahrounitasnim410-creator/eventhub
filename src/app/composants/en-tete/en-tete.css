@@ -1,0 +1,7 @@
+.entete { display: flex; align-items: center; gap: 1.5rem; padding: .8rem 1.5rem; background: #1e3a8a; color: #fff; }
+.logo { font-weight: 700; font-size: 1.3rem; color: #fff; text-decoration: none; }
+nav { display: flex; gap: 1rem; flex: 1; }
+a { color: #cbd5e1; text-decoration: none; }
+a.actif { color: #fff; border-bottom: 2px solid #fff; }
+.compte { display: flex; gap: .8rem; align-items: center; }
+button { cursor: pointer; }
