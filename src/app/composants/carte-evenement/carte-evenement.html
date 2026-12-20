@@ -3,7 +3,7 @@
     <app-badge-categorie [categorie]="evenement().categorie" />
     @if (termine()) { <span class="mention">Terminé</span> }
   </div>
-  <h3>{{ evenement().titre }}</h3>
+  <h3><a [routerLink]="['/evenements', evenement().id]">{{ evenement().titre }}</a></h3>
   <p class="club">{{ evenement().club }}</p>
   <p>📅 {{ evenement().date | date: 'EEE d MMM y, HH:mm' }}</p>
   <p>📍 {{ evenement().lieu }}</p>
