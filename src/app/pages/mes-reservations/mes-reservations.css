@@ -1,0 +1,5 @@
+.ligne { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1rem; margin-bottom: .8rem; background: #fff; }
+h3 { margin: 0 0 .3rem; }
+p { margin: .2rem 0; }
+.petit { color: #64748b; font-size: .85rem; }
+button { cursor: pointer; padding: .4rem .8rem; }
