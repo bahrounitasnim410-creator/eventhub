@@ -1,1 +1,65 @@
-<p>nouvel-evenement works!</p>
+<h1>Nouvel événement</h1>
+
+<form [formGroup]="form" (ngSubmit)="publier()" class="form">
+  <label>Titre
+    <input type="text" formControlName="titre" />
+  </label>
+  @if (form.controls.titre.invalid && form.controls.titre.touched) {
+    <small class="err">Titre obligatoire (5 à 60 caractères)</small>
+  }
+
+  <label>Description
+    <textarea rows="4" formControlName="description"></textarea>
+  </label>
+  @if (form.controls.description.invalid && form.controls.description.touched) {
+    <small class="err">Description obligatoire (20 caractères minimum)</small>
+  }
+
+  <label>Catégorie
+    <select formControlName="categorie">
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+  </label>
+
+  <label>Club
+    <input type="text" formControlName="club" />
+  </label>
+  @if (form.controls.club.invalid && form.controls.club.touched) {
+    <small class="err">Le club est obligatoire</small>
+  }
+
+  <label>Lieu
+    <input type="text" formControlName="lieu" />
+  </label>
+  @if (form.controls.lieu.invalid && form.controls.lieu.touched) {
+    <small class="err">Le lieu est obligatoire</small>
+  }
+
+  <label>Date et heure
+    <input type="datetime-local" formControlName="date" />
+  </label>
+  @if (form.controls.date.invalid && form.controls.date.touched) {
+    @if (form.controls.date.errors?.['required']) {
+      <small class="err">La date est obligatoire</small>
+    } @else {
+      <small class="err">La date doit être dans le futur</small>
+    }
+  }
+
+  <label>Capacité
+    <input type="number" formControlName="capacite" />
+  </label>
+  @if (form.controls.capacite.invalid && form.controls.capacite.touched) {
+    <small class="err">Nombre entier, 5 minimum</small>
+  }
+
+  <label class="check">
+    <input type="checkbox" formControlName="gratuit" />
+    Événement gratuit
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">Publier</button>
+</form>
